@@ -44,7 +44,6 @@ for (const side of ['right', 'left'])
         kind: 'tooth',
         isolated: true,
         sway: true,
-        backdrop: ALL_TEETH,
         fma: [IDS[side][jaw][i]],
         topics: ['1.6'],
         tooth: { side, jaw, type: type.key, fdi },

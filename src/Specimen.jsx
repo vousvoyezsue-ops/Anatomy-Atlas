@@ -5,9 +5,9 @@ import { stage } from './anatomy.js'
 
 // How much of the screen the framed region fills.
 const FRAME = 1.25
-// Swaying cards (teeth): seen a little from above so both arches show, and
-// rocked at most this far (radians) either way.
-const TILT = 0.5
+// Swaying cards (teeth): seen a little from above, so the occlusal surface
+// shows, and rocked at most this far (radians) either way.
+const TILT = 0.2
 const SWAY = 0.55
 
 function Body({ anatomy, card }) {
@@ -33,10 +33,18 @@ function Body({ anatomy, card }) {
   const scale = framing ? FRAME / framing.view : 1
   const offset = framing ? framing.centre.clone().multiplyScalar(-1) : undefined
 
+  // An upper tooth is turned crown up, like a lower one, so the jaw has to be
+  // told from its shape. It turns about the left–right axis, a rotation and
+  // not a mirror image: the patient's right stays on screen left and the
+  // mesial side still faces the midline.
+  const flip = card.tooth?.jaw === 'upper' ? Math.PI : 0
+
   return (
     <group ref={pivot} scale={scale}>
-      <group position={offset}>
-        <primitive object={anatomy.root} />
+      <group rotation-x={flip}>
+        <group position={offset}>
+          <primitive object={anatomy.root} />
+        </group>
       </group>
     </group>
   )
