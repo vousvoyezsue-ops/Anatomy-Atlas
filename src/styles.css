@@ -67,9 +67,15 @@ body {
 }
 
 .mark {
+  color: inherit;
   font-family: var(--serif);
   font-style: italic;
   font-size: 18px;
+  text-decoration: none;
+}
+
+a.mark:hover {
+  color: var(--muted);
 }
 
 .filter {
@@ -104,8 +110,23 @@ body {
 
 /* specimen */
 .stage {
+  position: relative;
   min-height: 0;
   cursor: grab;
+}
+
+/* the patient's sides, for teeth */
+.sides {
+  position: absolute;
+  inset: 50% 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .stage:active {
@@ -119,6 +140,63 @@ body {
   color: var(--muted);
   font-family: var(--serif);
   font-style: italic;
+}
+
+/* opening page */
+.home {
+  grid-template-rows: auto 1fr auto;
+}
+
+.doors {
+  display: grid;
+  align-content: center;
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.door {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.door:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.door-title {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 26px;
+}
+
+.door-count {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.door-blurb {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.door:hover .door-title,
+.door:focus-visible .door-title {
+  font-style: italic;
+}
+
+.door:hover,
+.door:focus-visible {
+  color: var(--ink);
+  outline: none;
 }
 
 /* topic sheet */

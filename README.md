@@ -10,6 +10,11 @@ npm run dev
 
 `tab` reveals a letter · `enter` reveals the answer / moves on. Pick the syllabus questions to drill from the topic menu at the top.
 
+The opening page leads to two drills, each with its own address:
+
+- `#splanchnology`: every structure, by syllabus question
+- `#teeth`: the 28 permanent teeth BodyParts3D has (it has no third molars). Name the side, jaw and tooth in any order (`right upper first molar`, `upper R 1st molar`) or give the FDI number (`16`). The side is the patient's: the arches face you and only rock, so their right stays on screen left. The menu at the top narrows it to one jaw. Defined in `src/data/teeth.js`; the same 28 cards make up question I·6 in Splanchnology.
+
 Working on it together: see [CONTRIBUTING.md](CONTRIBUTING.md) (Korean).
 
 ## Note figures

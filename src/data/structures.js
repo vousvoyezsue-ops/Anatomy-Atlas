@@ -5,6 +5,11 @@
 // wall: a body-wall muscle; shown only when it is the answer.
 // backdrop: parts drawn in soft colour behind the answer (e.g. the heart).
 // isolated: no faint surroundings — only the answer and its backdrop.
+// sway: seen from the front, rocking gently instead of turning, so the
+//   patient's right stays on screen left (teeth).
+// tooth: side, jaw, type and FDI number; answers are read by src/data/teeth.js.
+
+import { TEETH } from './teeth.js'
 
 const HEART = ['FMA7274']
 const CORONARY_ARTERIES = ['FMA4685', 'FMA3862nsn', 'FMA3895', 'FMA71670', 'FMA3802', 'FMA3807', 'FMA3815', 'FMA3818', 'FMA3837', 'FMA3840nsn', 'FMA71669']
@@ -54,11 +59,7 @@ export const STRUCTURES = [
   { id: 'geniohyoid', name: 'Geniohyoid', aliases: ['geniohyoid muscle'], kind: 'muscle', fma: ['FMA46326', 'FMA46327'], topics: ['1.4'] },
   { id: 'digastric', name: 'Digastric', aliases: ['digastric muscle'], kind: 'muscle', fma: ['FMA46292', 'FMA46293'], topics: ['1.4'] },
   { id: 'mandible', name: 'Mandible', aliases: ['lower jaw'], kind: 'bone', fma: ['FMA52748'], topics: ['1.4'] },
-  { id: 'central-incisor', name: 'Central incisor', aliases: ['upper central incisor', 'medial incisor'], kind: 'tooth', isolated: true, fma: ['FMA55681'], topics: ['1.6'] },
-  { id: 'lateral-incisor', name: 'Lateral incisor', aliases: ['upper lateral incisor'], kind: 'tooth', isolated: true, fma: ['FMA55680'], topics: ['1.6'] },
-  { id: 'canine', name: 'Canine', aliases: ['canine tooth', 'cuspid'], kind: 'tooth', isolated: true, fma: ['FMA55798'], topics: ['1.6'] },
-  { id: 'first-premolar', name: 'First premolar', aliases: ['premolar', 'upper first premolar'], kind: 'tooth', isolated: true, fma: ['FMA55689'], topics: ['1.6'] },
-  { id: 'first-molar', name: 'First molar', aliases: ['molar', 'upper first molar'], kind: 'tooth', isolated: true, fma: ['FMA55698'], topics: ['1.6'] },
+  ...TEETH, // all 28 permanent teeth BodyParts3D has, by side and jaw (src/data/teeth.js)
 
   // Splanchnology 1 — thorax
   { id: 'trachea', name: 'Trachea', aliases: [], kind: 'cartilage', fma: ['FMA7394'], topics: ['1.11', '1.18'] },
@@ -184,14 +185,6 @@ export const CONTEXT = [
       'FMA12521', 'FMA12522', 'FMA12523', 'FMA12524', 'FMA12525', // C3–C7
       'FMA9165', 'FMA9187', 'FMA9209', 'FMA9248', 'FMA9922', 'FMA9945', 'FMA9968', 'FMA9991', 'FMA10014', 'FMA10037', 'FMA10059', 'FMA10081', // T1–T12
       'FMA13072', 'FMA13073', 'FMA13074', 'FMA13075', 'FMA13076', // L1–L5
-    ],
-  },
-  {
-    kind: 'tooth',
-    fma: [
-      'FMA55682', 'FMA55683', 'FMA55799', 'FMA55690', 'FMA55691', 'FMA55699', 'FMA55700', 'FMA55688', 'FMA55697',
-      'FMA57140', 'FMA57141', 'FMA57142', 'FMA57143', 'FMA55686', 'FMA55687', 'FMA55692', 'FMA55693', 'FMA55694',
-      'FMA55695', 'FMA55703', 'FMA55704', 'FMA55705', 'FMA55706',
     ],
   },
 ]

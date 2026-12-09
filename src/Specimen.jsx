@@ -5,18 +5,29 @@ import { stage } from './anatomy.js'
 
 // How much of the screen the framed region fills.
 const FRAME = 1.25
+// Swaying cards (teeth): seen a little from above so both arches show, and
+// rocked at most this far (radians) either way.
+const TILT = 0.5
+const SWAY = 0.55
 
 function Body({ anatomy, card }) {
   const pivot = useRef()
   const [framing, setFraming] = useState(null)
 
+  const clock = useRef(0)
+
   useLayoutEffect(() => {
     setFraming(stage(anatomy, card))
-    pivot.current.rotation.y = 0
+    pivot.current.rotation.set(card.sway ? TILT : 0, 0, 0)
+    clock.current = 0
   }, [anatomy, card])
 
   useFrame((_, dt) => {
-    pivot.current.rotation.y += dt * 0.3
+    if (card.sway) {
+      // Rock from side to side, never past a three-quarter view.
+      clock.current += dt
+      pivot.current.rotation.y = Math.sin(clock.current * 0.45) * SWAY
+    } else pivot.current.rotation.y += dt * 0.3
   })
 
   const scale = framing ? FRAME / framing.view : 1
@@ -33,12 +44,20 @@ function Body({ anatomy, card }) {
 
 export default function Specimen({ anatomy, card }) {
   return (
-    <Canvas camera={{ position: [0, 0.1, 2.4], fov: 32 }} dpr={[1, 2]}>
-      <hemisphereLight args={['#ffffff', '#b9b2a6', 1.1]} />
-      <directionalLight position={[2.5, 3, 2]} intensity={1.6} />
-      <directionalLight position={[-3, 1, -2]} intensity={0.5} />
-      <Body anatomy={anatomy} card={card} />
-      <OrbitControls enablePan={false} enableZoom={false} rotateSpeed={0.6} />
-    </Canvas>
+    <>
+      {card.sway && (
+        <p className="sides" aria-hidden>
+          <span>R</span>
+          <span>L</span>
+        </p>
+      )}
+      <Canvas camera={{ position: [0, 0.1, 2.4], fov: 32 }} dpr={[1, 2]}>
+        <hemisphereLight args={['#ffffff', '#b9b2a6', 1.1]} />
+        <directionalLight position={[2.5, 3, 2]} intensity={1.6} />
+        <directionalLight position={[-3, 1, -2]} intensity={0.5} />
+        <Body anatomy={anatomy} card={card} />
+        <OrbitControls enablePan={false} enableZoom={false} rotateSpeed={0.6} />
+      </Canvas>
+    </>
   )
 }

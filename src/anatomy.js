@@ -41,6 +41,18 @@ const softNeutral = new THREE.MeshStandardMaterial({
   side: THREE.DoubleSide,
 })
 
+// Teeth are asked among all the others, so the answer gets a warm tint and
+// the rest of the dentition stays pale and thin.
+const toothAnswer = new THREE.MeshStandardMaterial({ color: '#d6b48c', roughness: 0.6, side: THREE.DoubleSide })
+const toothRest = new THREE.MeshStandardMaterial({
+  color: '#cdc6ba',
+  roughness: 0.9,
+  transparent: true,
+  opacity: 0.17,
+  depthWrite: false,
+  side: THREE.DoubleSide,
+})
+
 // Surroundings share one soft neutral so the answer is the only colour.
 const ghost = new THREE.MeshStandardMaterial({
   color: '#b9b3aa',
@@ -94,11 +106,11 @@ export function stage({ parts }, card) {
     const kind = mesh.userData.kind
     if (target.has(id)) {
       mesh.visible = true
-      mesh.material = solid[kind]
+      mesh.material = card.tooth ? toothAnswer : solid[kind]
       mesh.renderOrder = 0
     } else if (backdrop.has(id)) {
       mesh.visible = true
-      mesh.material = targetKinds.has(kind) ? softNeutral : soft[kind]
+      mesh.material = card.tooth ? toothRest : targetKinds.has(kind) ? softNeutral : soft[kind]
       mesh.renderOrder = 1
     } else {
       // Parts used only by note figures (no kind) stay out of the quiz.
